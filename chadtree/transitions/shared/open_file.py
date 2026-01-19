@@ -108,6 +108,9 @@ async def open_file(
                 text = False
 
         # size = getsize(fd.fileno())
+    if path.suffix in state.settings.mime.allow_exts:
+        text = True
+        size = 0
 
     question = LANG(
         "mime_warn", name=dumps(path.name, ensure_ascii=False), mime=str(mime)
