@@ -89,6 +89,8 @@ keymap:
     - .
   toggle_version_control:
     - i
+  toggle_sort_by:
+    - S
   trash:
     - t
   v_split:

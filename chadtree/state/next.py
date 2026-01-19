@@ -8,6 +8,7 @@ from std2.types import Void, VoidType, or_else
 from ..fs.cartographer import update
 from ..fs.types import Node
 from ..nvim.types import Markers
+from ..settings.types import Settings
 from ..version_ctl.types import VCStatus
 from .types import Diagnostics, FilterPattern, Index, Selection, Session, State
 
@@ -33,6 +34,7 @@ async def forward(
     window_order: Union[Mapping[ExtData, None], VoidType] = Void,
     session: Union[Session, VoidType] = Void,
     vim_focus: Union[bool, VoidType] = Void,
+    settings: Union[Settings, VoidType] = Void,
     trace: bool = True,
 ) -> State:
     new_index = or_else(index, state.index)
@@ -59,11 +61,12 @@ async def forward(
     new_vc = or_else(vc, state.vc)
     new_hidden = or_else(show_hidden, state.show_hidden)
     new_vim_focus = or_else(vim_focus, state.vim_focus)
+    new_settings = or_else(settings, state.settings)
 
     new_state = State(
         id=uuid4(),
         executor=state.executor,
-        settings=state.settings,
+        settings=new_settings,
         session=or_else(session, state.session),
         vim_focus=new_vim_focus,
         index=new_index,

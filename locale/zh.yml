@@ -95,3 +95,6 @@
 
 "version_control_indi": |-
   🐶 版本控制: ${enable_vc}
+
+"sort_by_indi": |-
+  📊 排序策略: ${strategy}
