@@ -95,3 +95,6 @@
 
 "version_control_indi": |-
   🐶 enable version control: ${enable_vc}
+
+"sort_by_indi": |-
+  !! sort strategy: ${strategy}
